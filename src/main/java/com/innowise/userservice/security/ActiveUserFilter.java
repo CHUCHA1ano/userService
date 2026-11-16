@@ -32,7 +32,10 @@ import java.util.UUID;
 public class ActiveUserFilter extends OncePerRequestFilter {
 
     private static final String ROLE_ADMIN = "ROLE_ADMIN";
-    /** Claim carrying the authenticated user id (emitted by authService). */
+    /**
+     * Task-compliant claim denoting the authenticated user id. authService emits it
+     * alongside the standard {@code sub} claim.
+     */
     private static final String USER_ID_CLAIM = "user_id";
 
     private final UserRepository userRepository;

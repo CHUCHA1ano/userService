@@ -4,6 +4,7 @@ import com.innowise.userservice.exception.EmailAlreadyExistsException;
 import com.innowise.userservice.exception.UserNotFoundException;
 import com.innowise.userservice.integration.keycloak.KeycloakAdminClient;
 import com.innowise.userservice.model.dto.UserCreateDto;
+import com.innowise.userservice.model.dto.UserInternalCreateDto;
 import com.innowise.userservice.model.dto.UserResponseDto;
 import com.innowise.userservice.model.dto.UserUpdateDto;
 import com.innowise.userservice.model.entity.User;
@@ -26,14 +27,6 @@ import org.springframework.transaction.support.TransactionTemplate;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Keycloak is an external system, so no HTTP call to it happens inside a database
- * transaction: local writes run in short transactional blocks (TransactionTemplate),
- * and the Keycloak call is made outside of them. If Keycloak fails after a local
- * write, the local change is compensated back; if the local write fails after a
- * Keycloak change, the Keycloak side is compensated and any compensation failure
- * is logged at ERROR so ghost accounts do not go unnoticed.
- */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -65,6 +58,18 @@ public class UserService {
             compensateDeletedKeycloakUser(keycloakId);
             throw ex;
         }
+    }
+
+    public UserResponseDto createInternal(UserInternalCreateDto dto) {
+        if (userRepository.existsByEmail(dto.getEmail())) {
+            throw new EmailAlreadyExistsException("Email already in use: " + dto.getEmail());
+        }
+        User saved = transactionTemplate.execute(status -> {
+            User user = userMapper.toEntity(dto);
+            user.setId(dto.getKeycloakId());
+            return userRepository.saveAndFlush(user);
+        });
+        return userMapper.toResponse(saved);
     }
 
     @Transactional(readOnly = true)

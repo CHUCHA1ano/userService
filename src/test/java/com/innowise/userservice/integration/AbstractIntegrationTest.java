@@ -47,6 +47,9 @@ public abstract class AbstractIntegrationTest {
         registry.add("spring.datasource.password", POSTGRES::getPassword);
         registry.add("spring.data.redis.host", REDIS::getHost);
         registry.add("spring.data.redis.port", () -> String.valueOf(REDIS.getMappedPort(6379)));
+        // The internal registration endpoint (called by the apiGateway) requires a key;
+        // the app property has no default, so the IT context provides a test value.
+        registry.add("app.internal.api-key", () -> "test-internal-key");
     }
 
     @MockitoBean

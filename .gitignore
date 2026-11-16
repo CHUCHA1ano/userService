@@ -1,6 +1,11 @@
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
+
+# Dev logs
+it-check-log.txt
+tc-log.txt
+verify-log.txt
 !**/src/main/**/target/
 !**/src/test/**/target/
 

@@ -1,6 +1,7 @@
 package com.innowise.userservice.mapper;
 
 import com.innowise.userservice.model.dto.UserCreateDto;
+import com.innowise.userservice.model.dto.UserInternalCreateDto;
 import com.innowise.userservice.model.dto.UserResponseDto;
 import com.innowise.userservice.model.dto.UserUpdateDto;
 import com.innowise.userservice.model.entity.User;
@@ -14,6 +15,8 @@ import org.mapstruct.NullValuePropertyMappingStrategy;
 public interface UserMapper {
 
     User toEntity(UserCreateDto dto);
+
+    User toEntity(UserInternalCreateDto dto);
 
     UserResponseDto toResponse(User entity);
 

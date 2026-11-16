@@ -17,7 +17,10 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ResourceAccessEvaluator {
 
-    /** Claim carrying the authenticated user id (emitted by authService). */
+    /**
+     * Task-compliant claim denoting the authenticated user id. authService emits it
+     * alongside the standard {@code sub} claim.
+     */
     private static final String USER_ID_CLAIM = "user_id";
 
     private final PaymentCardRepository paymentCardRepository;
