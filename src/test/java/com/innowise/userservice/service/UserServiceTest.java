@@ -148,6 +148,24 @@ class UserServiceTest {
     }
 
     @Test
+    void getByEmail_shouldReturnUserResponseDto_whenUserExists() {
+        when(userRepository.findByEmail("john@example.com")).thenReturn(Optional.of(user));
+        when(userMapper.toResponse(any(User.class))).thenReturn(responseDto);
+
+        UserResponseDto result = userService.getByEmail("john@example.com");
+
+        assertNotNull(result);
+        assertEquals("john@example.com", result.getEmail());
+    }
+
+    @Test
+    void getByEmail_shouldThrowUserNotFoundException_whenUserNotFound() {
+        when(userRepository.findByEmail("missing@example.com")).thenReturn(Optional.empty());
+
+        assertThrows(UserNotFoundException.class, () -> userService.getByEmail("missing@example.com"));
+    }
+
+    @Test
     void update_shouldReturnUpdatedUserResponseDto_whenUserExists() {
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
         when(userRepository.save(any(User.class))).thenReturn(user);

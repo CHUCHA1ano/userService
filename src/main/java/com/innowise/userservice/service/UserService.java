@@ -79,6 +79,16 @@ public class UserService {
                 .orElseThrow(() -> new UserNotFoundException(USER_NOT_FOUND + id)));
     }
 
+    /**
+     * Internal lookup used by other services (for example orderService) that
+     * know the user by email rather than by id.
+     */
+    @Transactional(readOnly = true)
+    public UserResponseDto getByEmail(String email) {
+        return userMapper.toResponse(userRepository.findByEmail(email)
+                .orElseThrow(() -> new UserNotFoundException(USER_NOT_FOUND + email)));
+    }
+
     @Transactional(readOnly = true)
     public Page<UserResponseDto> getAll(String name, String surname, Boolean active, Pageable pageable) {
         Specification<User> spec = Specification.allOf();

@@ -35,8 +35,14 @@ public class InternalApiKeyFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return !"POST".equalsIgnoreCase(request.getMethod())
-                || !INTERNAL_USERS_PATH.equals(request.getRequestURI());
+        String uri = request.getRequestURI();
+        boolean internalPath = INTERNAL_USERS_PATH.equals(uri)
+                || uri.startsWith(INTERNAL_USERS_PATH + "/");
+        if (!internalPath) {
+            return true;
+        }
+        String method = request.getMethod();
+        return !("POST".equalsIgnoreCase(method) || "GET".equalsIgnoreCase(method));
     }
 
     @Override

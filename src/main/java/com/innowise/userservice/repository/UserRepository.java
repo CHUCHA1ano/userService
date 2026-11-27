@@ -14,6 +14,8 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
 
     boolean existsByEmail(String email);
 
+    Optional<User> findByEmail(String email);
+
     boolean existsByIdAndActiveTrue(UUID id);
 
     @Query("select u from User u left join fetch u.cards where u.id = :id")
